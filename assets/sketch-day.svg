@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="164" viewBox="0 0 216 164">
+<defs>
+ <linearGradient id="fabric" x2=".8" y2="1"><stop stop-color="#d8eaf5"/><stop offset="1" stop-color="#90b5d1"/></linearGradient>
+ <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".6" fill="#6991ae" opacity=".37"/></pattern>
+</defs>
+<ellipse cx="113" cy="144" rx="85" ry="9" fill="#739dbb" opacity=".16"/>
+<g stroke="#466b87" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M92 59l2-13q2-9 12-9h24q9 0 11 8l2 14h-10l-2-10q0-3-4-3h-18q-4 0-5 3l-2 10z" fill="#bdd8ea"/>
+ <path d="M73 56q43-6 87 1 11 2 15 13l9 54q1 10-10 14-50 9-113 0-10-2-9-12l6-55q1-12 15-15z" fill="#85abc8"/>
+ <path d="M72 58q44-5 86 0 10 1 13 12l8 53q1 8-7 11-50 9-110 0-8-2-8-10l7-52q1-10 11-14Z" fill="url(#fabric)"/>
+ <path d="M72 58q44-5 86 0 10 1 13 12l8 53q1 8-7 11-50 9-110 0-8-2-8-10l7-52q1-10 11-14Z" fill="url(#weave)" stroke="none"/>
+ <path d="M61 79q51 8 111 0" fill="none"/>
+ <path d="M81 63q-5 36-4 69m77-69q6 33 4 69" fill="none" stroke="#7199b7" stroke-dasharray="2 4"/>
+ <path d="M70 81l-1 8q-2 4-5 2l1-8" fill="#ffead5"/>
+ <path d="M98 103q17-2 39 1v19q-17 3-39 0Z" fill="#f3d9c1"/>
+ <path d="m109 113 5 5 12-10" fill="none"/>
+ <path d="M168 86l10-4 8 10-4 10-10-3z" fill="#fff1df"/>
+ <circle cx="177" cy="90" r="1.2" fill="#466b87" stroke="none"/>
+</g>
+<g fill="none" stroke="#7ea8c3" stroke-width="1.7" stroke-linecap="round">
+ <path d="M37 101q-15-1-24 5m29 6q-8 0-13 4m166-68q8-2 14 0m-8 8 9 2M47 48v11m-5-5h10M172 24v12m-5-6h10M67 28l3 5m-8-1 5 3"/>
+</g>
+</svg>

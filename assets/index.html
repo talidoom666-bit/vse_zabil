@@ -1,0 +1,99 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'"><meta name="theme-color" content="#0c1822"><title>Всё забыл?</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="themes.css"></head><body>
+<main>
+<header class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M11 13V9a5 5 0 0 1 10 0v4M7 12h18l3 15H4zM12 19l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Всё забыл?<small>СПИСОК ПЕРЕД ВЫХОДОМ</small></div></header>
+<nav class="switch" aria-label="Экраны приложения">
+<button id="toCatalog" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Выбор вещей</button>
+<button id="toPack"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-11 5h16M9 12v2m6-2v2"/></svg>Сбор сумки</button>
+<button id="toOwn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8v8m-4-4h8"/></svg>Новые предметы</button>
+<button id="toSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>Настройки</button>
+</nav>
+<section id="catalogScreen">
+<div class="intro hero"><div><p class="eyebrow">01 / СПИСОК</p><h1>Что берём?</h1><p>Найди вещь в каталоге<br>и нажми «+».</p></div><img src="sketch.svg" alt="" aria-hidden="true"><img src="sketch-day.svg" class="day-sketch" alt="" aria-hidden="true"></div>
+<div class="listbar"><label for="listSelect">Твой список</label><div><select id="listSelect"></select><button id="newList" class="soft" type="button" aria-label="Создать список">＋</button></div></div>
+<div id="templates" class="templates" aria-label="Быстрые шаблоны"></div>
+<details id="selection" class="selection"><summary id="selectedCount"></summary><div id="selected"></div></details>
+<div id="adSlot" class="ad-slot" hidden aria-hidden="true"></div>
+<div class="catalog-title"><h2>Каталог</h2><button id="custom" class="soft">＋ Своя вещь</button></div>
+<label class="sr" for="find">Поиск по каталогу</label><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="Например, зарядка" autocomplete="off"></div>
+<div id="catalog"></div>
+<div class="bottom catalog-bottom"><div><strong id="pickTotal">0 вещей</strong><small>в списке</small></div><button id="start" class="primary">К сбору <span aria-hidden="true">→</span></button></div>
+</section>
+<section id="packScreen" hidden>
+<div class="intro hero pack-intro"><div><p class="eyebrow">02 / СУМКА</p><h1 id="packTitle"></h1><p>Тапни по картинке,<br>когда вещь уже у тебя.</p></div><img src="sketch.svg" alt="" aria-hidden="true"><img src="sketch-day.svg" class="day-sketch" alt="" aria-hidden="true"></div>
+<div class="progressbar"><div><strong id="progressText">0 из 0</strong><span id="progressLabel">в сумке</span></div><progress id="progress" value="0" max="1" aria-label="Сколько вещей собрано"></progress></div>
+<div id="packTools" class="modebar"><button id="only" class="soft" aria-pressed="false">Что осталось?</button><button id="restart" class="flat">Собираюсь снова</button></div>
+<div id="allSet" class="allset" hidden><span>✦</span><strong>Ничего не забыл!</strong><p>Можно выдыхать. И выходить.</p><small id="unpackStatus"></small><button class="soft unpack-button" id="unpackOpen" type="button">Распаковать</button></div>
+<div class="tray-title"><h2>Перед тобой</h2><span id="remainingN"></span></div><div id="tray"></div>
+<div id="bag" class="bag" aria-label="Сумка">
+<div class="strap" aria-hidden="true"></div>
+<div class="bag-pocket"><div class="bag-head"><div class="tag">В СУМКЕ</div><small id="bagCount"></small></div><div id="packed"></div><p id="bagHelp">Сюда отправятся собранные вещи.</p></div>
+</div>
+<p class="foot">Списки и прогресс хранятся на телефоне.</p>
+</section>
+<section id="ownScreen" hidden>
+<div class="intro hero own-hero"><div><p class="eyebrow">03 / МАСТЕРСКАЯ</p><h1>Новые<br>предметы.</h1><p>Создай вещь, которой<br>нет в каталоге.</p></div><img src="sketch-own.svg" alt="" aria-hidden="true"><img src="sketch-day.svg" class="day-sketch" alt="" aria-hidden="true"></div>
+<form id="ownForm" class="own-form">
+<div class="own-preview"><span id="chosenPicture" class="chosen-picture"></span><div><strong id="previewName">Твой предмет</strong><small id="previewIcon">Другое</small></div></div>
+<label for="ownName">Название предмета</label><input id="ownName" maxlength="60" placeholder="Например, клей для кукол" autocomplete="off">
+<div class="chooser-head"><h2>Выбери иконку</h2><span id="iconCount"></span></div>
+<label class="sr" for="findIcon">Поиск иконок</label><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="findIcon" type="search" placeholder="Поиск иконок" autocomplete="off"></div>
+<div class="templates icon-groups" id="iconGroups" aria-label="Категории иконок"></div><div id="icons"></div>
+<label class="add-current" id="addCurrentRow"><input type="checkbox" id="addCurrent" checked> Сразу в текущий список</label>
+<p id="ownError" class="error" role="alert"></p>
+<div class="own-actions"><button type="button" class="flat" id="cancelOwnEdit" hidden>Отмена</button><button type="submit" class="primary" id="saveOwn">Сохранить предмет</button></div>
+</form>
+<div class="catalog-title"><h2>Мои предметы</h2></div><div id="myItems"></div>
+</section>
+<section id="settingsScreen" hidden aria-labelledby="settingsTitle">
+<div class="intro hero settings-hero"><div><p class="eyebrow">04 / ПОД СЕБЯ</p><h1 id="settingsTitle" tabindex="-1">Настройки</h1><p>Собирайся так, как удобно тебе.</p></div><img src="sketch-own.svg" alt="" aria-hidden="true"><img src="sketch-day.svg" class="day-sketch" alt="" aria-hidden="true"></div>
+<fieldset class="settings-card"><legend>Оформление</legend>
+<div class="theme-options">
+<label class="theme-option"><input id="themeLight" name="theme" type="radio" value="light"><span class="theme-sample sample-light" aria-hidden="true"><span></span></span><strong>Светлая</strong></label>
+<label class="theme-option"><input id="themeDark" name="theme" type="radio" value="dark"><span class="theme-sample sample-dark" aria-hidden="true"><span></span></span><strong>Тёмная</strong></label>
+<label class="theme-option"><input id="themeSystem" name="theme" type="radio" value="system"><span class="theme-sample sample-system" aria-hidden="true"><span></span></span><strong>Как в телефоне</strong></label>
+</div></fieldset>
+<fieldset class="settings-card reminder-card"><legend>Напоминания о сборах</legend>
+<form id="reminderForm">
+<label class="schedule-label" for="reminderList">Список</label><select id="reminderList"></select>
+<div class="schedule-fields"><label>Повтор<select id="reminderMode"><option value="once">Один раз</option><option value="weekly">По дням недели</option></select></label><label>Время<input id="reminderClock" type="time" required></label></div>
+<label id="reminderDateRow" class="schedule-date">Дата<input id="reminderDate" type="date" required></label>
+<fieldset id="weekRow" hidden><legend>В какие дни</legend><div class="week-days">
+<label><input type="checkbox" value="0" aria-label="Понедельник"><span>Пн</span></label>
+<label><input type="checkbox" value="1" aria-label="Вторник"><span>Вт</span></label>
+<label><input type="checkbox" value="2" aria-label="Среда"><span>Ср</span></label>
+<label><input type="checkbox" value="3" aria-label="Четверг"><span>Чт</span></label>
+<label><input type="checkbox" value="4" aria-label="Пятница"><span>Пт</span></label>
+<label><input type="checkbox" value="5" aria-label="Суббота"><span>Сб</span></label>
+<label><input type="checkbox" value="6" aria-label="Воскресенье"><span>Вс</span></label>
+</div></fieldset>
+<p class="reminder-summary" id="reminderSummary" aria-live="polite"></p>
+<p class="reminder-note" id="reminderStatus"></p>
+<button id="reminderAllow" type="button" class="soft" hidden>Разрешить уведомления</button>
+<button id="reminderExact" type="button" class="soft" hidden>Настроить точное время</button>
+<p class="error" id="reminderError" role="alert"></p>
+<div class="modal-actions"><button type="button" class="flat" id="deleteReminder" hidden>Удалить</button><button type="submit" class="primary" id="saveReminder">Сохранить</button></div>
+</form>
+</fieldset>
+<fieldset class="settings-card"><legend>Сбор сумки</legend>
+<label class="setting-row"><span><strong>Анимация</strong><small>Вещь летит в сумку при нажатии.</small></span><input id="packingMotion" type="checkbox" role="switch"></label>
+<label class="setting-row"><span><strong>Виброотклик</strong><small>Короткий отклик при укладывании вещи.</small></span><input id="packingHaptics" type="checkbox" role="switch"></label>
+</fieldset>
+<fieldset class="settings-card release-card"><legend>Данные приложения</legend>
+<p>Сохрани списки и свои предметы в файл перед сменой телефона или переустановкой. Напоминания о сборах нужно настроить заново.</p>
+<div class="release-actions"><button id="backupExport" class="soft" type="button">Сохранить копию</button><button id="backupImport" class="soft" type="button">Добавить из копии</button></div>
+<details id="privacyOffline"><summary>Как хранятся данные</summary><p>Списки, предметы и настройки хранятся на телефоне. Приложение не требует аккаунта и не передаёт содержимое списков.</p><p id="privacyAds" hidden>Рекламная версия использует Яндекс Mobile Ads для показа и учёта рекламы. Работа списков и напоминаний не зависит от интернета. Текст списков и названия вещей не передаются в РСЯ.</p></details>
+</fieldset>
+<p class="foot">Всё забыл? · 1.0 · Списки работают офлайн</p>
+</section>
+</main>
+<dialog id="modal"><form id="modalForm"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal" type="button" class="soft" aria-label="Закрыть">×</button></div><p id="modalDescription"></p><label for="modalInput" id="modalLabel" class="sr">Название</label><input id="modalInput" maxlength="60" autocomplete="off"><p class="error" id="modalError" role="alert"></p><div class="modal-actions"><button type="button" class="flat" id="cancelModal">Отмена</button><button type="submit" class="primary" id="submitModal">Готово</button></div></form></dialog>
+<dialog id="unpackDialog" aria-labelledby="unpackTitle"><form id="unpackForm">
+<div class="modal-head"><h2 id="unpackTitle">Распаковать</h2><button id="unpackClose" type="button" class="soft" aria-label="Закрыть распаковку">×</button></div>
+<p class="reminder-note">Сбросятся только отметки «в сумке». Список вещей останется.</p>
+<label class="unpack-choice"><input type="radio" name="unpackMode" value="default"><span><strong>Через 8 часов после сбора</strong><small id="unpackDefaultTime"></small></span></label>
+<label class="unpack-choice"><input type="radio" name="unpackMode" value="custom"><span><strong>Выбрать время</strong></span></label>
+<div class="schedule-fields" id="unpackFields" hidden><label>Дата<input id="unpackDate" type="date"></label><label>Время<input id="unpackClock" type="time"></label></div>
+<p class="error" id="unpackError" role="alert"></p>
+<div class="modal-actions"><button type="button" id="unpackNow" class="flat">Распаковать сейчас</button><button type="submit" class="primary" id="unpackSave">Сохранить</button></div>
+</form></dialog>
+<div id="toast" role="status"></div><script src="catalog.js"></script><script src="lucide.js"></script><script src="app.js"></script></body></html>
